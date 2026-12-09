@@ -1,0 +1,415 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item available on the public storefront.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Display name of the product."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Product category label."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Product description and details."
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in IDR."
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Optional strikethrough reference price in IDR (0 if none)."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available inventory count."
+        },
+        "soldCount": {
+          "type": "number",
+          "description": "Total units sold."
+        },
+        "weightGrams": {
+          "type": "number",
+          "description": "Product weight in grams."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Optimized WebP or asset URL for the product cover image."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "Up to 5 optimized WebP product images (first item matches cover imageUrl)."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional optimized WebM/MP4 video URL (max 1 video)."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Optional variant options (max 10)."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the product is visible in the public storefront."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether the product is highlighted in featured catalog."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "description",
+        "price",
+        "originalPrice",
+        "stock",
+        "soldCount",
+        "weightGrams",
+        "imageUrl",
+        "videoUrl",
+        "variants",
+        "isActive",
+        "isFeatured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing private delivery PII (admin-readable only).",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Human-readable order code."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]+$"
+        },
+        "customerAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "customerNotes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "uniqueCode": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "TRANSFER", "QRIS"]
+        },
+        "shippingMethod": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "verified", "failed"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["new", "processing", "shipped", "completed", "cancelled"]
+        },
+        "verificationSource": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "customerPhone",
+        "customerAddress",
+        "customerNotes",
+        "itemsSummary",
+        "itemCount",
+        "subtotal",
+        "shippingFee",
+        "uniqueCode",
+        "totalAmount",
+        "paymentMethod",
+        "shippingMethod",
+        "paymentStatus",
+        "orderStatus",
+        "verificationSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderStatus": {
+      "title": "OrderStatus",
+      "description": "Publicly trackable order status summary with zero PII.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "uniqueCode": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "TRANSFER", "QRIS"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "verified", "failed"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["new", "processing", "shipped", "completed", "cancelled"]
+        },
+        "verificationSource": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "totalAmount",
+        "uniqueCode",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "verificationSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Public store configuration for payments, shipping, and WhatsApp checkout.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "storeTagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9]+$"
+        },
+        "cityName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "bankName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "bankAccountNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "bankAccountHolder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "qrisPayloadBase": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "qrisImageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "qrisMerchantName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "codEnabled": {
+          "type": "boolean"
+        },
+        "transferEnabled": {
+          "type": "boolean"
+        },
+        "qrisEnabled": {
+          "type": "boolean"
+        },
+        "flatShippingFee": {
+          "type": "number"
+        },
+        "freeShippingMin": {
+          "type": "number"
+        },
+        "deliveryAreaNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "minOrderForDelivery": {
+          "type": "number"
+        },
+        "zone1Label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "zone1Fee": {
+          "type": "number"
+        },
+        "zone2Label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "zone2Fee": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeName",
+        "storeTagline",
+        "whatsappNumber",
+        "cityName",
+        "bankName",
+        "bankAccountNumber",
+        "bankAccountHolder",
+        "qrisPayloadBase",
+        "qrisMerchantName",
+        "codEnabled",
+        "transferEnabled",
+        "qrisEnabled",
+        "flatShippingFee",
+        "freeShippingMin",
+        "deliveryAreaNote",
+        "minOrderForDelivery",
+        "zone1Label",
+        "zone1Fee",
+        "zone2Label",
+        "zone2Fee",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store owner registry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products; admin-managed with atomic guest stock decrement on checkout."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order records containing PII; guest create allowed, read/update/delete restricted to admin."
+    },
+    "/orderStatuses/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderStatus" },
+      "description": "Zero-PII order status tracking documents readable by exact ID."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Storefront configuration for payment methods, shipping rules, and WhatsApp routing."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Additional authorized store admin UIDs."
+    }
+  }
+}

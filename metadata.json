@@ -1,0 +1,6 @@
+{
+  "name": "LokaRumah — Marketplace Toko Rumahan & Checkout WhatsApp",
+  "description": "Etalase marketplace rumahan modern dengan konversi WebP/Video cepat, stok berkurang otomatis, pembayaran COD/Transfer/QRIS terverifikasi otomatis, dan checkout langsung WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
